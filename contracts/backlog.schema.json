@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "Story": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "as_a": {
+          "title": "As A",
+          "type": "string"
+        },
+        "i_want": {
+          "title": "I Want",
+          "type": "string"
+        },
+        "so_that": {
+          "title": "So That",
+          "type": "string"
+        },
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "estimate_sp": {
+          "maximum": 13,
+          "minimum": 1,
+          "title": "Estimate Sp",
+          "type": "integer"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "traceability": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Traceability",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "as_a",
+        "i_want",
+        "so_that",
+        "acceptance_criteria",
+        "estimate_sp"
+      ],
+      "title": "Story",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "stories": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Story"
+      },
+      "title": "Stories",
+      "type": "array"
+    }
+  },
+  "title": "Backlog",
+  "type": "object"
+}

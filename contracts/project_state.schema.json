@@ -1,0 +1,781 @@
+{
+  "$defs": {
+    "Allocations": {
+      "additionalProperties": false,
+      "properties": {
+        "plans": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/SprintPlan"
+          },
+          "title": "Plans",
+          "type": "array"
+        }
+      },
+      "title": "Allocations",
+      "type": "object"
+    },
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "story_id": {
+          "title": "Story Id",
+          "type": "string"
+        },
+        "assignee": {
+          "title": "Assignee",
+          "type": "string"
+        },
+        "sp": {
+          "title": "Sp",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "story_id",
+        "assignee",
+        "sp"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "Backlog": {
+      "additionalProperties": false,
+      "properties": {
+        "stories": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Story"
+          },
+          "title": "Stories",
+          "type": "array"
+        }
+      },
+      "title": "Backlog",
+      "type": "object"
+    },
+    "CriticalPath": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Path",
+          "type": "array"
+        },
+        "total_duration_days": {
+          "default": 0.0,
+          "title": "Total Duration Days",
+          "type": "number"
+        },
+        "slack_by_story": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "default": {},
+          "title": "Slack By Story",
+          "type": "object"
+        }
+      },
+      "title": "CriticalPath",
+      "type": "object"
+    },
+    "Dependencies": {
+      "additionalProperties": false,
+      "properties": {
+        "edges": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/DependencyEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "cycles": {
+          "default": [],
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Cycles",
+          "type": "array"
+        }
+      },
+      "title": "Dependencies",
+      "type": "object"
+    },
+    "DependencyEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "from_id": {
+          "title": "From Id",
+          "type": "string"
+        },
+        "to_id": {
+          "title": "To Id",
+          "type": "string"
+        },
+        "type": {
+          "default": "BLOCKS",
+          "enum": [
+            "BLOCKS",
+            "REQUIRES_DATA",
+            "REQUIRES_API",
+            "REQUIRES_APPROVAL"
+          ],
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from_id",
+        "to_id"
+      ],
+      "title": "DependencyEdge",
+      "type": "object"
+    },
+    "Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "trace_id": {
+          "title": "Trace Id",
+          "type": "string"
+        },
+        "spec_version": {
+          "title": "Spec Version",
+          "type": "string"
+        },
+        "status": {
+          "default": "DRAFT",
+          "enum": [
+            "DRAFT",
+            "REQUIRES_REVIEW",
+            "FAILED",
+            "DONE"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "iteration": {
+          "default": 0,
+          "title": "Iteration",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "run_id",
+        "trace_id",
+        "spec_version"
+      ],
+      "title": "Meta",
+      "type": "object"
+    },
+    "PrioritizedBacklog": {
+      "additionalProperties": false,
+      "properties": {
+        "stories": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PrioritizedStory"
+          },
+          "title": "Stories",
+          "type": "array"
+        }
+      },
+      "title": "PrioritizedBacklog",
+      "type": "object"
+    },
+    "PrioritizedStory": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "as_a": {
+          "title": "As A",
+          "type": "string"
+        },
+        "i_want": {
+          "title": "I Want",
+          "type": "string"
+        },
+        "so_that": {
+          "title": "So That",
+          "type": "string"
+        },
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "estimate_sp": {
+          "maximum": 13,
+          "minimum": 1,
+          "title": "Estimate Sp",
+          "type": "integer"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "traceability": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Traceability",
+          "type": "array"
+        },
+        "wsjf": {
+          "$ref": "#/$defs/WSJF"
+        },
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "as_a",
+        "i_want",
+        "so_that",
+        "acceptance_criteria",
+        "estimate_sp",
+        "wsjf",
+        "rank",
+        "rationale"
+      ],
+      "title": "PrioritizedStory",
+      "type": "object"
+    },
+    "RequirementItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "FUNCTIONAL",
+            "NON_FUNCTIONAL",
+            "CONSTRAINT"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "source_section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Section"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "text"
+      ],
+      "title": "RequirementItem",
+      "type": "object"
+    },
+    "Requirements": {
+      "additionalProperties": false,
+      "properties": {
+        "sections": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "title": "Sections",
+          "type": "array"
+        },
+        "items": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/RequirementItem"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "open_questions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Questions",
+          "type": "array"
+        }
+      },
+      "title": "Requirements",
+      "type": "object"
+    },
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "stack": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stack",
+          "type": "array"
+        },
+        "level": {
+          "enum": [
+            "JUNIOR",
+            "SENIOR"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "availability": {
+          "enum": [
+            "FULL_TIME",
+            "PART_TIME"
+          ],
+          "title": "Availability",
+          "type": "string"
+        },
+        "capacity_sp_per_sprint": {
+          "maximum": 80,
+          "minimum": 1,
+          "title": "Capacity Sp Per Sprint",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "stack",
+        "level",
+        "availability",
+        "capacity_sp_per_sprint"
+      ],
+      "title": "Resource",
+      "type": "object"
+    },
+    "Resources": {
+      "additionalProperties": false,
+      "properties": {
+        "people": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Resource"
+          },
+          "title": "People",
+          "type": "array"
+        }
+      },
+      "title": "Resources",
+      "type": "object"
+    },
+    "Risk": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "category": {
+          "default": "TECH",
+          "enum": [
+            "TECH",
+            "SECURITY",
+            "SCOPE",
+            "DEPENDENCY",
+            "DELIVERY"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "probability": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Probability",
+          "type": "integer"
+        },
+        "impact": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Impact",
+          "type": "integer"
+        },
+        "score": {
+          "title": "Score",
+          "type": "integer"
+        },
+        "mitigation": {
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "owner": {
+          "title": "Owner",
+          "type": "string"
+        },
+        "linked_story_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Linked Story Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "probability",
+        "impact",
+        "score",
+        "mitigation",
+        "owner"
+      ],
+      "title": "Risk",
+      "type": "object"
+    },
+    "RiskRegister": {
+      "additionalProperties": false,
+      "properties": {
+        "risks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Risk"
+          },
+          "title": "Risks",
+          "type": "array"
+        }
+      },
+      "title": "RiskRegister",
+      "type": "object"
+    },
+    "Section": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "body": {
+          "title": "Body",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "body"
+      ],
+      "title": "Section",
+      "type": "object"
+    },
+    "SecurityReport": {
+      "additionalProperties": false,
+      "properties": {
+        "pre_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Pre Flags",
+          "type": "array"
+        },
+        "post_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Post Flags",
+          "type": "array"
+        },
+        "passed": {
+          "default": true,
+          "title": "Passed",
+          "type": "boolean"
+        }
+      },
+      "title": "SecurityReport",
+      "type": "object"
+    },
+    "SprintPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "sprint_id": {
+          "title": "Sprint Id",
+          "type": "string"
+        },
+        "start_date": {
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "title": "End Date",
+          "type": "string"
+        },
+        "assignments": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          },
+          "title": "Assignments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sprint_id",
+        "start_date",
+        "end_date"
+      ],
+      "title": "SprintPlan",
+      "type": "object"
+    },
+    "Story": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "as_a": {
+          "title": "As A",
+          "type": "string"
+        },
+        "i_want": {
+          "title": "I Want",
+          "type": "string"
+        },
+        "so_that": {
+          "title": "So That",
+          "type": "string"
+        },
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "estimate_sp": {
+          "maximum": 13,
+          "minimum": 1,
+          "title": "Estimate Sp",
+          "type": "integer"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "traceability": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Traceability",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "as_a",
+        "i_want",
+        "so_that",
+        "acceptance_criteria",
+        "estimate_sp"
+      ],
+      "title": "Story",
+      "type": "object"
+    },
+    "WSJF": {
+      "additionalProperties": false,
+      "properties": {
+        "business_value": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Business Value",
+          "type": "integer"
+        },
+        "time_criticality": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Time Criticality",
+          "type": "integer"
+        },
+        "risk_reduction": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Risk Reduction",
+          "type": "integer"
+        },
+        "job_size": {
+          "maximum": 13,
+          "minimum": 1,
+          "title": "Job Size",
+          "type": "integer"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "business_value",
+        "time_criticality",
+        "risk_reduction",
+        "job_size",
+        "score"
+      ],
+      "title": "WSJF",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "raw_text": {
+      "title": "Raw Text",
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "security_report": {
+      "$ref": "#/$defs/SecurityReport",
+      "default": {
+        "pre_flags": [],
+        "post_flags": [],
+        "passed": true
+      }
+    },
+    "requirements": {
+      "$ref": "#/$defs/Requirements",
+      "default": {
+        "sections": [],
+        "items": [],
+        "assumptions": [],
+        "open_questions": []
+      }
+    },
+    "backlog": {
+      "$ref": "#/$defs/Backlog",
+      "default": {
+        "stories": []
+      }
+    },
+    "prioritized_backlog": {
+      "$ref": "#/$defs/PrioritizedBacklog",
+      "default": {
+        "stories": []
+      }
+    },
+    "dependencies": {
+      "$ref": "#/$defs/Dependencies",
+      "default": {
+        "edges": [],
+        "cycles": []
+      }
+    },
+    "critical_path": {
+      "$ref": "#/$defs/CriticalPath",
+      "default": {
+        "path": [],
+        "total_duration_days": 0.0,
+        "slack_by_story": {}
+      }
+    },
+    "risks": {
+      "$ref": "#/$defs/RiskRegister",
+      "default": {
+        "risks": []
+      }
+    },
+    "resources": {
+      "$ref": "#/$defs/Resources",
+      "default": {
+        "people": []
+      }
+    },
+    "allocations": {
+      "$ref": "#/$defs/Allocations",
+      "default": {
+        "plans": []
+      }
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "errors": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Errors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "raw_text",
+    "meta"
+  ],
+  "title": "ProjectState",
+  "type": "object"
+}

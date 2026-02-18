@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "path": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Path",
+      "type": "array"
+    },
+    "total_duration_days": {
+      "default": 0.0,
+      "title": "Total Duration Days",
+      "type": "number"
+    },
+    "slack_by_story": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "default": {},
+      "title": "Slack By Story",
+      "type": "object"
+    }
+  },
+  "title": "CriticalPath",
+  "type": "object"
+}

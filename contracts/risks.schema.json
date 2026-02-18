@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "Risk": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "category": {
+          "default": "TECH",
+          "enum": [
+            "TECH",
+            "SECURITY",
+            "SCOPE",
+            "DEPENDENCY",
+            "DELIVERY"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "probability": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Probability",
+          "type": "integer"
+        },
+        "impact": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Impact",
+          "type": "integer"
+        },
+        "score": {
+          "title": "Score",
+          "type": "integer"
+        },
+        "mitigation": {
+          "title": "Mitigation",
+          "type": "string"
+        },
+        "owner": {
+          "title": "Owner",
+          "type": "string"
+        },
+        "linked_story_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Linked Story Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "probability",
+        "impact",
+        "score",
+        "mitigation",
+        "owner"
+      ],
+      "title": "Risk",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "risks": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Risk"
+      },
+      "title": "Risks",
+      "type": "array"
+    }
+  },
+  "title": "RiskRegister",
+  "type": "object"
+}

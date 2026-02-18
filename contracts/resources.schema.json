@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "Resource": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "stack": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stack",
+          "type": "array"
+        },
+        "level": {
+          "enum": [
+            "JUNIOR",
+            "SENIOR"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "availability": {
+          "enum": [
+            "FULL_TIME",
+            "PART_TIME"
+          ],
+          "title": "Availability",
+          "type": "string"
+        },
+        "capacity_sp_per_sprint": {
+          "maximum": 80,
+          "minimum": 1,
+          "title": "Capacity Sp Per Sprint",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "stack",
+        "level",
+        "availability",
+        "capacity_sp_per_sprint"
+      ],
+      "title": "Resource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "people": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Resource"
+      },
+      "title": "People",
+      "type": "array"
+    }
+  },
+  "title": "Resources",
+  "type": "object"
+}

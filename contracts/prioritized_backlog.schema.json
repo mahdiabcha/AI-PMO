@@ -1,0 +1,138 @@
+{
+  "$defs": {
+    "PrioritizedStory": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "as_a": {
+          "title": "As A",
+          "type": "string"
+        },
+        "i_want": {
+          "title": "I Want",
+          "type": "string"
+        },
+        "so_that": {
+          "title": "So That",
+          "type": "string"
+        },
+        "acceptance_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acceptance Criteria",
+          "type": "array"
+        },
+        "estimate_sp": {
+          "maximum": 13,
+          "minimum": 1,
+          "title": "Estimate Sp",
+          "type": "integer"
+        },
+        "tags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "traceability": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Traceability",
+          "type": "array"
+        },
+        "wsjf": {
+          "$ref": "#/$defs/WSJF"
+        },
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "as_a",
+        "i_want",
+        "so_that",
+        "acceptance_criteria",
+        "estimate_sp",
+        "wsjf",
+        "rank",
+        "rationale"
+      ],
+      "title": "PrioritizedStory",
+      "type": "object"
+    },
+    "WSJF": {
+      "additionalProperties": false,
+      "properties": {
+        "business_value": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Business Value",
+          "type": "integer"
+        },
+        "time_criticality": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Time Criticality",
+          "type": "integer"
+        },
+        "risk_reduction": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Risk Reduction",
+          "type": "integer"
+        },
+        "job_size": {
+          "maximum": 13,
+          "minimum": 1,
+          "title": "Job Size",
+          "type": "integer"
+        },
+        "score": {
+          "title": "Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "business_value",
+        "time_criticality",
+        "risk_reduction",
+        "job_size",
+        "score"
+      ],
+      "title": "WSJF",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "stories": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PrioritizedStory"
+      },
+      "title": "Stories",
+      "type": "array"
+    }
+  },
+  "title": "PrioritizedBacklog",
+  "type": "object"
+}

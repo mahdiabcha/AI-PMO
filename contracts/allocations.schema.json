@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "Assignment": {
+      "additionalProperties": false,
+      "properties": {
+        "story_id": {
+          "title": "Story Id",
+          "type": "string"
+        },
+        "assignee": {
+          "title": "Assignee",
+          "type": "string"
+        },
+        "sp": {
+          "title": "Sp",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "story_id",
+        "assignee",
+        "sp"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "SprintPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "sprint_id": {
+          "title": "Sprint Id",
+          "type": "string"
+        },
+        "start_date": {
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "title": "End Date",
+          "type": "string"
+        },
+        "assignments": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          },
+          "title": "Assignments",
+          "type": "array"
+        }
+      },
+      "required": [
+        "sprint_id",
+        "start_date",
+        "end_date"
+      ],
+      "title": "SprintPlan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "plans": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SprintPlan"
+      },
+      "title": "Plans",
+      "type": "array"
+    }
+  },
+  "title": "Allocations",
+  "type": "object"
+}
